@@ -22,7 +22,7 @@ export default {
   title: 'PIXEL SNAKE',
   kicker: 'ARCADE · 01',
   icon: '↯',
-  accent: '#ff7a00',
+  accent: '#a5b4fc',
   players: 1,
   description: 'Zbieraj pomarańczowe piksele, rosnij i nie wchodź w własny ogon.',
   mount(root, { setHud }) {

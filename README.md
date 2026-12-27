@@ -18,6 +18,10 @@ Następnie otwórz `http://localhost:8080`. Moduły ES wymagają serwowania prze
 node --test tests/*.test.js
 ```
 
+## Pixel Dynasty
+
+Kampania trwa 12 rund. Co czwarta runda przynosi kryzys, a kolejne decyzje przy równowadze zasobów zwiększają serię punktową. Raz na grę można użyć rally, przywracając najsłabszy zasób kosztem punktów.
+
 ## Struktura
 
 - `index.html` — menu, ekran gry i wspólny HUD.
