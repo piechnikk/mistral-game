@@ -24,7 +24,7 @@ export default {
   title: '2048',
   kicker: 'ARCADE · 04',
   icon: '▤',
-  accent: '#ff4d6d',
+  accent: '#f0abfc',
   players: 1,
   description: 'Łącz jednakowe kafelki przesuwaniem planszy i zdobądź kafelek 2048.',
   mount(root, { setHud }) {

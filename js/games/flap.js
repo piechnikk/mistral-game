@@ -20,7 +20,7 @@ export default {
   title: 'PIXEL FLAP',
   kicker: 'ARCADE · 06',
   icon: '➤',
-  accent: '#65c7ff',
+  accent: '#93c5fd',
   players: 1,
   description: 'Lecąca pikselowa postać, przeszkody i szybkie rundy na jeden palec.',
   mount(root, { setHud }) {

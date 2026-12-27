@@ -14,7 +14,7 @@ export default {
   title: 'PIXEL MEMORY',
   kicker: 'ARCADE · 03',
   icon: '◇',
-  accent: '#7ee787',
+  accent: '#86efac',
   players: 1,
   description: 'Odkrywaj karty i łącz pary. Mniej ruchów i sekund daje większy bonus.',
   mount(root, { setHud }) {

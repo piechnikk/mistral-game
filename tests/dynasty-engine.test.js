@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TOTAL_ROUNDS, chooseOption, createDynastyState } from '../js/games/dynasty-engine.js';
+import { DECISIONS, RALLY_COST, RALLY_RESTORE, TOTAL_ROUNDS, chooseOption, createDynastyState, rally } from '../js/games/dynasty-engine.js';
 
 test('dynasty starts with balanced resources', () => {
   const state = createDynastyState(() => 0);
@@ -42,4 +42,33 @@ test('surviving the final round wins the game', () => {
 
 test('unknown choices are rejected', () => {
   assert.throws(() => chooseOption(createDynastyState(() => 0), 'up'), /Nieznana opcja/);
+});
+
+test('campaign has twelve decisions and crisis rounds', () => {
+  assert.equal(TOTAL_ROUNDS, 12);
+  assert.equal(DECISIONS.length, 12);
+  const state = { ...createDynastyState(() => 0), round: 2 };
+  const next = chooseOption(state, 'left', () => 0);
+  assert.equal(next.round, 3);
+  assert.equal(next.decision.crisis, true);
+});
+
+test('rally restores the lowest resource once for a score cost', () => {
+  const state = {
+    ...createDynastyState(() => 0),
+    resources: { people: 20, treasury: 60, army: 60, faith: 60 },
+    score: 100,
+  };
+  const next = rally(state);
+  assert.equal(next.resources.people, 20 + RALLY_RESTORE);
+  assert.equal(next.score, 100 - RALLY_COST);
+  assert.equal(next.rallyUsed, true);
+  assert.equal(rally(next), next);
+});
+
+test('balanced decisions build a scoring streak', () => {
+  const state = createDynastyState(() => 0);
+  const next = chooseOption(state, 'left', () => 0);
+  assert.equal(next.streak, 1);
+  assert.ok(next.score >= 15);
 });

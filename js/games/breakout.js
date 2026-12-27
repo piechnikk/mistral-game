@@ -15,7 +15,7 @@ export default {
   title: 'PIXEL BREAK',
   kicker: 'ARCADE · 02',
   icon: '▦',
-  accent: '#ffc233',
+  accent: '#7dd3fc',
   players: 1,
   description: 'Rozbij cegiełki, łap rytm odbicia i przejdź przez coraz trudniejsze poziomy.',
   mount(root, { setHud }) {
