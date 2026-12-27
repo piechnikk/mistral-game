@@ -3,8 +3,9 @@ import { element, formatScore } from './core/utils.js';
 import snake from './games/snake.js';
 import breakout from './games/breakout.js';
 import memory from './games/memory.js';
+import game2048 from './games/2048.js';
 
-[snake, breakout, memory].forEach(registerGame);
+[snake, breakout, memory, game2048].forEach(registerGame);
 
 const menuScreen = document.querySelector('#menu-screen');
 const gameScreen = document.querySelector('#game-screen');

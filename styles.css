@@ -144,6 +144,21 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--yellow); outlin
 .memory-legend { display: flex; justify-content: center; gap: 16px; color: var(--muted); font-size: 10px; }
 .memory-legend span::before { content: "■"; margin-right: 6px; color: var(--orange); }
 
+.game-2048-wrap { max-width: 520px; margin-inline: auto; }
+.game-2048-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 12px; background: #08090e; touch-action: none; user-select: none; }
+.game-2048-tile { aspect-ratio: 1; min-width: 0; display: grid; place-items: center; border: 2px solid var(--line); color: var(--text); background: var(--panel-light); box-shadow: inset -3px -3px 0 #09090d; font-size: clamp(20px, 7vw, 38px); font-weight: bold; }
+.game-2048-tile[data-value="empty"] { border-color: #24202b; background: var(--panel); box-shadow: none; }
+.game-2048-tile[data-value="2"] { color: var(--text); background: #393342; }
+.game-2048-tile[data-value="4"] { color: #171018; background: var(--yellow); }
+.game-2048-tile[data-value="8"] { color: #171018; background: var(--orange); }
+.game-2048-tile[data-value="16"] { color: #171018; background: #ff9f1c; }
+.game-2048-tile[data-value="32"] { color: var(--text); background: var(--red); }
+.game-2048-tile[data-value="64"] { color: #171018; background: #c792ea; }
+.game-2048-tile[data-value="128"] { color: #171018; background: #65c7ff; }
+.game-2048-tile[data-value="256"] { color: #171018; background: var(--green); }
+.game-2048-tile[data-value="512"], .game-2048-tile[data-value="1024"] { color: #171018; background: var(--yellow); font-size: clamp(16px, 5vw, 28px); }
+.game-2048-tile[data-value="2048"] { color: #171018; background: var(--text); border-color: var(--orange); font-size: clamp(16px, 5vw, 28px); }
+
 @media (max-width: 760px) {
   .game-grid { grid-template-columns: 1fr; gap: 16px; }
   .game-card { display: grid; grid-template-columns: 116px 1fr; }

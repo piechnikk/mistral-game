@@ -1,6 +1,6 @@
 # Mistral Pixel Arcade
 
-Mobilna, statyczna strona z trzema grami przeglądarkowymi: Pixel Snake, Pixel Break i Pixel Memory. Nie wymaga instalacji zależności ani etapu budowania.
+Mobilna, statyczna strona z czterema grami przeglądarkowymi: Pixel Snake, Pixel Break, Pixel Memory i 2048. Nie wymaga instalacji zależności ani etapu budowania.
 
 ## Uruchomienie lokalne
 
@@ -11,6 +11,12 @@ python3 -m http.server 8080
 ```
 
 Następnie otwórz `http://localhost:8080`. Moduły ES wymagają serwowania przez HTTP; otwarcie pliku `index.html` bezpośrednio z dysku nie jest zalecane.
+
+## Testy
+
+```bash
+node --test tests/2048-engine.test.js
+```
 
 ## Struktura
 
@@ -29,7 +35,7 @@ Utwórz moduł w `js/games/` eksportujący definicję:
 export default {
   id: 'nowa-gra',
   title: 'NOWA GRA',
-  kicker: 'ARCADE · 04',
+  kicker: 'ARCADE · 05',
   icon: '★',
   accent: '#ff7a00',
   players: 1,
